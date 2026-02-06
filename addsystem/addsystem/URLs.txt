@@ -1,0 +1,43 @@
+http://localhost:9090/api/system/add
+http://localhost:9090/api/feature/add
+http://localhost:9090/api/additional-feature/add
+http://localhost:9090/api/plan/add
+http://localhost:9090/api/plan/get
+http://localhost:9090/api/system/get
+http://localhost:9090/api/feature/get
+http://localhost:9090/api/additional-feature/get
+http://localhost:9090/api/plan/branches
+http://localhost:9090/api/system/1/attach-features
+
+1. Add System
+POST http://localhost:9090/api/system/add
+
+2. Add Feature
+POST http://localhost:9090/api/feature/add
+
+3. Add Additional Feature
+POST http://localhost:9090/api/additional-feature/add
+
+4. Add Plan
+POST http://localhost:9090/api/plan/add
+
+5. Get All Plans
+GET http://localhost:9090/api/plan/get
+
+6. Get All Systems
+GET http://localhost:9090/api/system/get
+
+7. Get All Features
+GET http://localhost:9090/api/feature/get
+
+8. Get All Additional Features
+GET http://localhost:9090/api/additional-feature/get
+
+9. Get Branch Dropdown Values
+GET http://localhost:9090/api/plan/branches
+
+10. Attach Features / Additional Features to System
+POST http://localhost:9090/api/system/1/attach-features
+
+
+(replace 1 with the system ID you want to attach features to)

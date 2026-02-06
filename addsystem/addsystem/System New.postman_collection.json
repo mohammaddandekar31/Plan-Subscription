@@ -1,0 +1,267 @@
+{
+	"info": {
+		"_postman_id": "9ea09e32-27ff-4f03-8083-3be32e877f8c",
+		"name": "System New",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50382453",
+		"_collection_link": "https://joshuakalkoti-9443212.postman.co/workspace/Joshua-Kalkoti's-Workspace~8f299a42-fafe-4428-8d59-0ec85bcb7415/collection/50382453-9ea09e32-27ff-4f03-8083-3be32e877f8c?action=share&source=collection_link&creator=50382453"
+	},
+	"item": [
+		{
+			"name": "Add System",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Library Management System\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9090/api/system/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"system",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Feature",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"User Management\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9090/api/feature/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"feature",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Additional Feature",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Email Notifications\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9090/api/additional-feature/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"additional-feature",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Plans",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"planName\": \"Premium Plan\",\r\n  \"actualPrice\": 12000,\r\n  \"offerPrice\": 8999,\r\n  \"branchType\": \"3 Branches\",\r\n  \"systems\": [\r\n    { \"id\": 1 }\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9090/api/plan/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"plan",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View Plans",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9090/api/plan/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"plan",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View System",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9090/api/system/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"system",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View Features",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9090/api/feature/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"feature",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View Additional Features",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9090/api/additional-feature/get",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"additional-feature",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View Branch DropDown",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9090/api/plan/branches",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"plan",
+						"branches"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Attach Features",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"featureIds\": [1],\r\n  \"additionalFeatureIds\": [1]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9090/api/system/1/attach-features",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"system",
+						"1",
+						"attach-features"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
