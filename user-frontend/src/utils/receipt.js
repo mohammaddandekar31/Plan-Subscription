@@ -141,15 +141,26 @@ function buildReceiptPdf(receipt) {
   return new TextEncoder().encode(pdf)
 }
 
-export function createReceipt({ planName, paymentMode, transactionId, pricing }) {
-  const receipt = {
-    receiptId: `RCP-${Date.now()}`,
-    createdAt: new Date().toISOString(),
-    planName,
-    paymentMode,
-    transactionId,
-    pricing,
-  }
+export function createReceipt(payload) {
+  const isBackendReceipt = payload?.receiptId && payload?.pricing
+
+  const receipt = isBackendReceipt
+    ? {
+        receiptId: payload.receiptId,
+        createdAt: payload.purchasedAt || new Date().toISOString(),
+        planName: payload.planName,
+        paymentMode: payload.paymentMode,
+        transactionId: payload.transactionId,
+        pricing: payload.pricing,
+      }
+    : {
+        receiptId: `RCP-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        planName: payload.planName,
+        paymentMode: payload.paymentMode,
+        transactionId: payload.transactionId,
+        pricing: payload.pricing,
+      }
 
   localStorage.setItem(RECEIPT_KEY, JSON.stringify(receipt))
   return receipt

@@ -1,6 +1,6 @@
 .payment-page h2 {
   margin: 0 0 12px;
-  color: #2d7df5;
+  color: var(--payment-accent, #2d7df5);
   font-size: 30px;
 }
 
@@ -45,7 +45,7 @@
 
 .pricing-mini h3 {
   margin: 0 0 8px;
-  color: #2d7df5;
+  color: var(--payment-accent, #2d7df5);
   font-size: 22px;
 }
 
@@ -69,6 +69,21 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
+}
+
+.payment-themed .primary-btn {
+  --btn-accent: var(--payment-accent, #2d7df5);
+}
+
+.payment-themed .secondary-btn {
+  color: var(--payment-accent, #2d7df5);
+  border-color: var(--payment-accent, #2d7df5);
+}
+
+.payment-themed .input:focus,
+.payment-themed .input:focus-visible {
+  outline: 2px solid var(--payment-accent, #2d7df5);
+  outline-offset: 1px;
 }
 
 @media (max-width: 900px) {

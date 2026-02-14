@@ -4,8 +4,9 @@ function PaymentForm({ onSubmit }) {
   const [paymentMode, setPaymentMode] = useState('')
   const [transactionId, setTransactionId] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     if (!paymentMode) {
       setError('Payment mode is required')
@@ -16,8 +17,15 @@ function PaymentForm({ onSubmit }) {
       return
     }
 
-    setError('')
-    onSubmit({ paymentMode, transactionId: transactionId.trim() })
+    try {
+      setError('')
+      setSubmitting(true)
+      await onSubmit({ paymentMode, transactionId: transactionId.trim() })
+    } catch (err) {
+      setError(err.message || 'Unable to complete payment')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -45,8 +53,8 @@ function PaymentForm({ onSubmit }) {
 
       {error && <p className="error-text">{error}</p>}
 
-      <button type="submit" className="primary-btn">
-        Buy Plan
+      <button type="submit" className="primary-btn" disabled={submitting}>
+        {submitting ? 'Processing...' : 'Buy Plan'}
       </button>
     </form>
   )

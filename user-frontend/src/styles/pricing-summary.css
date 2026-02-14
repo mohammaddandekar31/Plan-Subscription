@@ -5,7 +5,7 @@
 
 .summary-title h2 {
   margin: 0;
-  color: #2d7df5;
+  color: var(--summary-accent, #2d7df5);
   font-size: 34px;
 }
 
@@ -23,10 +23,16 @@
   text-align: left;
   padding: 8px;
   cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
 .duration-card.active {
-  border-color: #2d7df5;
+  border-color: var(--summary-accent, #2d7df5);
+}
+
+.duration-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 14px rgba(17, 24, 39, 0.08);
 }
 
 .duration-card strong,
@@ -102,6 +108,12 @@
 
 .summary-proceed {
   flex: 1;
+  --btn-accent: var(--summary-accent, #2d7df5);
+}
+
+.summary-themed .secondary-btn {
+  color: var(--summary-accent, #2d7df5);
+  border-color: var(--summary-accent, #2d7df5);
 }
 
 @media (max-width: 1300px) {

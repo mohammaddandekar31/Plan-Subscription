@@ -7,11 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@CrossOrigin(
-    origins = "http://localhost:5173",
-    allowedHeaders = "*",
-    methods = { RequestMethod.GET, RequestMethod.OPTIONS }
-)   
+@CrossOrigin
 @RestController
 @RequestMapping("/api/additional-feature")
 public class AdditionalFeatureController {

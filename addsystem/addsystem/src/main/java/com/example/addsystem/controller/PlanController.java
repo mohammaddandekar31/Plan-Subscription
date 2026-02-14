@@ -1,19 +1,22 @@
 package com.example.addsystem.controller;
 
-import com.example.addsystem.model.Plan;
-import com.example.addsystem.model.SystemEntity;
-import com.example.addsystem.repository.PlanRepository;
-import com.example.addsystem.service.SystemService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
 import com.example.addsystem.dto.AddPlanRequest;
+import com.example.addsystem.model.Plan;
 import com.example.addsystem.service.PlanService;
-import com.example.addsystem.dto.UpdatePlanRequest;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/plans")
+@RequestMapping({"/api/plan", "/api/plans"})
 @CrossOrigin
 public class PlanController {
 

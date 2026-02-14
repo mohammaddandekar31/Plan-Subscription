@@ -2,6 +2,7 @@ import DurationCard from '../components/plan/DurationCard'
 
 function PricingSummaryPage({
   planName,
+  accentColor,
   durations,
   selectedDuration,
   onChangeDuration,
@@ -11,7 +12,7 @@ function PricingSummaryPage({
   proceedLabel,
 }) {
   return (
-    <section className="page-card">
+    <section className="page-card summary-themed" style={{ '--summary-accent': accentColor }}>
       <header className="summary-title">
         <h2>{planName} Plan Pricing Summary</h2>
       </header>

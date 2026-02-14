@@ -60,18 +60,17 @@ export default function PlanCard({
   onDelete,
 }) {
   const color = COLOR_VARIANTS[index % COLOR_VARIANTS.length];
-
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
 
   const systemIds = Array.isArray(plan.systemIds)
     ? plan.systemIds.map(Number).filter((v) => !Number.isNaN(v))
     : typeof plan.systemIds === "string"
-    ? plan.systemIds
-        .split(/[\s,]+/)
-        .map(Number)
-        .filter((v) => !Number.isNaN(v))
-    : [];
+      ? plan.systemIds
+          .split(/[\s,]+/)
+          .map(Number)
+          .filter((v) => !Number.isNaN(v))
+      : [];
 
   const resolvedSystems =
     plan.systems && plan.systems.length
@@ -79,7 +78,6 @@ export default function PlanCard({
       : allSystems.filter((sys) => systemIds.includes(Number(sys.id)));
 
   const pickFeatureName = (f) => (typeof f === "string" ? f : f?.name);
-
   const allFeatures = [
     ...new Set(
       resolvedSystems
@@ -98,14 +96,12 @@ export default function PlanCard({
 
   return (
     <>
-      {/* CARD */}
       <div
         className={`
           relative bg-white border border-gray-200 rounded-2xl p-6 w-[340px]
           transition-all duration-200 hover:shadow-md ${color.border}
         `}
       >
-        {/* EDIT */}
         <button
           onClick={() => setEditOpen(true)}
           className="absolute top-3 right-3 text-gray-400 hover:text-gray-700"
@@ -121,87 +117,79 @@ export default function PlanCard({
           <div className="mb-4 flex items-baseline gap-3">
             {plan.actualPrice != null && (
               <div className="text-sm text-red-500 line-through">
-                ₹{Number(plan.actualPrice).toFixed(2)}
+                Rs {Number(plan.actualPrice).toFixed(2)}
               </div>
             )}
-
             {plan.offerPrice != null && (
               <div className={`text-lg font-semibold ${color.title}`}>
-                ₹{Number(plan.offerPrice).toFixed(2)}
+                Rs {Number(plan.offerPrice).toFixed(2)}
               </div>
             )}
           </div>
         )}
 
-        <p>
-          Branches: {plan.branches ?? plan.branchType ?? "No Branch"}
-        </p>
-        {resolvedSystems && resolvedSystems.length > 0 && (
-          <div className="mt-2 mb-5">
+        <p>Branches: {plan.branches ?? plan.branchType ?? "No Branch"}</p>
+
+        {resolvedSystems.length > 0 && (
+          <div className="mt-2 mb-4">
             <div className="font-semibold text-gray-900">Systems:</div>
             <ul className="text-sm text-gray-700 space-y-1 mt-1">
               {resolvedSystems.map((sys) => (
-                <li key={sys.name}>• {sys.name}</li>
+                <li key={sys.name}>- {sys.name}</li>
               ))}
             </ul>
           </div>
         )}
 
         <button
-          onClick={() => setPreviewOpen(true)}
+          onClick={() => setDropdownOpen((v) => !v)}
           className={`
             w-full border-2 rounded-xl py-2 font-medium
             flex items-center justify-center gap-2 transition
             ${color.button}
           `}
         >
-          Show Features
-          <span className="text-sm">▾</span>
+          {dropdownOpen ? "Hide Features" : "Show Features"}
+          <span className="text-sm">{dropdownOpen ? "▴" : "▾"}</span>
         </button>
+
+        {dropdownOpen && (
+          <div className="mt-4 space-y-4">
+            <div>
+              <h4 className="font-semibold mb-2">Features</h4>
+              <ul className="space-y-1 text-sm">
+                {allFeatures.length ? (
+                  allFeatures.map((f, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <span className={color.check}>✓</span>
+                      {f}
+                    </li>
+                  ))
+                ) : (
+                  <li>No features</li>
+                )}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-2">Additional Features</h4>
+              <ul className="space-y-1 text-sm">
+                {allAdditionalFeatures.length ? (
+                  allAdditionalFeatures.map((f, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <span className={color.check}>✓</span>
+                      {f}
+                    </li>
+                  ))
+                ) : (
+                  <li>No additional features</li>
+                )}
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* PREVIEW MODAL */}
-      <Modal
-        open={previewOpen}
-        onClose={() => setPreviewOpen(false)}
-        title={`${plan.name} – Features`}
-      >
-        <div className="space-y-6">
-          <div>
-            <h4 className="font-semibold mb-2">Features</h4>
-            <ul className="space-y-2 text-sm">
-              {allFeatures.length ? (
-                allFeatures.map((f, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <span className={color.check}>✔</span>
-                    {f}
-                  </li>
-                ))
-              ) : (
-                <li>No features</li>
-              )}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-2">Additional Features</h4>
-            <ul className="space-y-2 text-sm">
-              {allAdditionalFeatures.length ? (
-                allAdditionalFeatures.map((f, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <span className={color.check}>✔</span>
-                    {f}
-                  </li>
-                ))
-              ) : (
-                <li>No additional features</li>
-              )}
-            </ul>
-          </div>
-        </div>
-      </Modal>
-
-      {/* EDIT MODAL */}
       <Modal open={editOpen} onClose={() => setEditOpen(false)} title="Edit Plan">
         <PlanForm
           systems={allSystems}
@@ -221,4 +209,3 @@ export default function PlanCard({
     </>
   );
 }
-

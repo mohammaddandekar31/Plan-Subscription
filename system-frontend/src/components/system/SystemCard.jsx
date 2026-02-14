@@ -4,12 +4,6 @@ import SystemForm from "./SystemForm";
 import SystemFeatureSelector from "./SystemFeatureSelector";
 import { updateSystem, deleteSystem } from "../../api/systemApi";
 
-/*
-  IMPORTANT:
-  This component NORMALIZES featureName -> name internally.
-  So even if backend sends featureName, UI will always work.
-*/
-
 export default function SystemCard({
   system,
   index = 0,
@@ -18,7 +12,6 @@ export default function SystemCard({
   onUpdate,
   onDelete,
 }) {
-  // ===== NORMALIZE SYSTEM DATA (VERY IMPORTANT) =====
   const normalizedSystem = {
     ...system,
     features: (system.features || []).map((f) => ({
@@ -31,8 +24,7 @@ export default function SystemCard({
     })),
   };
 
-  // ===== STATE =====
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
 
   const [name, setName] = useState(normalizedSystem.name);
@@ -41,7 +33,6 @@ export default function SystemCard({
     normalizedSystem.additionalFeatures
   );
 
-  // ===== SAVE EDIT =====
   const handleSave = async () => {
     const payload = {
       name,
@@ -50,8 +41,6 @@ export default function SystemCard({
     };
 
     const res = await updateSystem(system.id, payload);
-
-    // Normalize response before sending up
     const updated = {
       id: res.data.id,
       name: res.data.name,
@@ -69,13 +58,11 @@ export default function SystemCard({
     setEditOpen(false);
   };
 
-  // ===== DELETE =====
   const handleDelete = async () => {
     await deleteSystem(system.id);
     onDelete(system.id);
   };
 
-  // ===== SIMPLE COLOR (STABLE, NO EXPERIMENT) =====
   const COLOR_VARIANTS = [
     {
       title: "text-blue-600",
@@ -112,13 +99,12 @@ export default function SystemCard({
 
   return (
     <>
-      {/* CARD */}
       <div
         className={`
           relative bg-white border border-gray-200 rounded-2xl p-6 w-[340px]
           transition-all duration-200 hover:shadow-md ${color.border}
-        `}      >
-        {/* EDIT BUTTON */}
+        `}
+      >
         <button
           onClick={() => setEditOpen(true)}
           className="absolute top-3 right-3 text-gray-400 hover:text-gray-700"
@@ -139,64 +125,60 @@ export default function SystemCard({
           </svg>
         </button>
 
-        <h3 className={`text-xl font-bold mb-1 ${color.title}`}>
+        <h3 className={`text-xl font-bold mb-3 ${color.title}`}>
           {normalizedSystem.name}
         </h3>
 
         <button
-          onClick={() => setPreviewOpen(true)}
+          onClick={() => setDropdownOpen((v) => !v)}
           className={`
             w-full border-2 rounded-xl py-2 font-medium
             flex items-center justify-center gap-2 transition
             ${color.button}
           `}
         >
-          Show Features
-          <span className="text-sm">▾</span>
+          {dropdownOpen ? "Hide Features" : "Show Features"}
+          <span className="text-sm">{dropdownOpen ? "▴" : "▾"}</span>
         </button>
+
+        {dropdownOpen && (
+          <div className="mt-4 space-y-4">
+            <div>
+              <h4 className="font-semibold mb-2">Features</h4>
+              <ul className="space-y-1 text-sm">
+                {normalizedSystem.features.length ? (
+                  normalizedSystem.features.map((f) => (
+                    <li key={f.id} className="flex items-center gap-2">
+                      <span className={color.check}>✓</span>
+                      {f.name}
+                    </li>
+                  ))
+                ) : (
+                  <li>No features</li>
+                )}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-2">Additional Features</h4>
+              <ul className="space-y-1 text-sm">
+                {normalizedSystem.additionalFeatures.length ? (
+                  normalizedSystem.additionalFeatures.map((f) => (
+                    <li key={f.id} className="flex items-center gap-2">
+                      <span className={color.check}>✓</span>
+                      {f.name}
+                    </li>
+                  ))
+                ) : (
+                  <li>No additional features</li>
+                )}
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* SHOW FEATURES MODAL */}
-      <Modal
-        open={previewOpen}
-        onClose={() => setPreviewOpen(false)}
-        title={`${normalizedSystem.name} – Features`}
-      >
-        <div className="space-y-6">
-          <div>
-            <h4 className="font-semibold mb-2">Features</h4>
-            <ul className="space-y-1">
-              {normalizedSystem.features.length ? (
-                normalizedSystem.features.map((f) => (
-                  <li key={f.id}>✔ {f.name}</li>
-                ))
-              ) : (
-                <li>No features</li>
-              )}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-2">Additional Features</h4>
-            <ul className="space-y-1">
-              {normalizedSystem.additionalFeatures.length ? (
-                normalizedSystem.additionalFeatures.map((f) => (
-                  <li key={f.id}>✔ {f.name}</li>
-                ))
-              ) : (
-                <li>No additional features</li>
-              )}
-            </ul>
-          </div>
-        </div>
-      </Modal>
-
-      {/* EDIT MODAL */}
-      <Modal
-        open={editOpen}
-        onClose={() => setEditOpen(false)}
-        title="Edit System"
-      >
+      <Modal open={editOpen} onClose={() => setEditOpen(false)} title="Edit System">
         <SystemForm name={name} setName={setName} />
 
         <SystemFeatureSelector

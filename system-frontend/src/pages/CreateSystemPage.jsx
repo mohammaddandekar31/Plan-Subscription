@@ -11,13 +11,12 @@ import {
   fetchAdditionalFeatures,
 } from "../api/systemApi";
 
-// ✅ NORMALIZE SYSTEM FROM BACKEND → UI SHAPE
 const normalizeSystem = (sys) => ({
   id: sys.id,
   name: sys.name,
   features: (sys.features || []).map((f) => ({
     id: f.id,
-    name: f.name, // 🔥 VERY IMPORTANT
+    name: f.name, 
   })),
   additionalFeatures: (sys.additionalFeatures || []).map((f) => ({
     id: f.id,
@@ -37,12 +36,12 @@ export default function CreateSystemPage() {
   const [additionalFeatures, setAdditionalFeatures] = useState([]);
 
   useEffect(() => {
-    // 🔹 Load existing systems
+    //Load existing systems
     fetchSystems().then((res) =>
       setSystems(res.data.map(normalizeSystem))
     );
 
-    // 🔹 LOAD FEATURES — THIS FIXES BLANK BARS
+    //LOAD FEATURES — THIS FIXES BLANK BARS
     fetchFeatures().then((res) =>
       setFeaturesList(
         res.data.map((f) => ({
@@ -52,7 +51,7 @@ export default function CreateSystemPage() {
       )
     );
 
-    // 🔹 Load additional features
+    //Load additional features
     fetchAdditionalFeatures().then((res) =>
       setAdditionalFeaturesList(
         res.data.map((f) => ({

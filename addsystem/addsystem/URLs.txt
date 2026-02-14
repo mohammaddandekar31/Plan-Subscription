@@ -41,3 +41,25 @@ POST http://localhost:9090/api/system/1/attach-features
 
 
 (replace 1 with the system ID you want to attach features to)
+
+11. User: Get Plans (from admin plan module)
+GET http://localhost:62443/api/user/plans
+
+12. User: Get Duration Options
+GET http://localhost:62443/api/user/durations
+
+13. User: Get Pricing Summary
+GET http://localhost:62443/api/user/plans/{planId}/pricing?months=6
+
+14. User: Buy Plan (save purchase + receipt)
+POST http://localhost:62443/api/user/purchases
+Body:
+{
+  "planId": 1,
+  "months": 6,
+  "paymentMode": "UPI",
+  "transactionId": "TXN12345"
+}
+
+15. User: Fetch Purchase by Receipt ID
+GET http://localhost:62443/api/user/purchases/{receiptId}

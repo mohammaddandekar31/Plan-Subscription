@@ -1,9 +1,9 @@
 import PaymentForm from '../components/payment/PaymentForm'
 import PricingSummaryMini from '../components/payment/PricingSummaryMini'
 
-function PaymentPage({ pricing, onBack, onBuyPlan, purchaseDone, onDownloadReceipt }) {
+function PaymentPage({ accentColor, pricing, onBack, onBuyPlan, purchaseDone, onDownloadReceipt }) {
   return (
-    <section className="page-card payment-page">
+    <section className="page-card payment-page payment-themed" style={{ '--payment-accent': accentColor }}>
       <h2>Payment Information</h2>
 
       <PaymentForm onSubmit={onBuyPlan} />
